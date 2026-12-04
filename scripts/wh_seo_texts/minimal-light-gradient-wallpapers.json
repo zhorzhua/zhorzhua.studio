@@ -1,0 +1,59 @@
+{
+ "slug": "minimal-light-gradient-wallpapers",
+ "ct": "soft_corners",
+ "order": 5,
+ "collection": "light_corners",
+ "h1": "Minimal Light and Color Wallpapers for iPhone",
+ "description": "Empty rooms where the only thing happening is light on a wall. Red into orange into yellow, with nothing in the way of your clock.",
+ "siblings": [
+  "light_shade",
+  "abstract_light",
+  "light_after"
+ ],
+ "images": [
+  {
+   "id": "light_corners_03",
+   "name": "minimal-light-red-wall-orange-glow-iphone-wallpaper",
+   "alt": "A deep red wall meets a curved wall glowing orange",
+   "free": true
+  },
+  {
+   "id": "light_corners_15",
+   "name": "minimal-light-yellow-doorway-iphone-wallpaper",
+   "alt": "Yellow light pours through a doorway between a violet wall and a pink one",
+   "free": true
+  },
+  {
+   "id": "light_corners_01",
+   "name": "minimal-light-yellow-and-crimson-walls-iphone-wallpaper",
+   "alt": "A yellow wall and a crimson wall lean into each other in warm light"
+  },
+  {
+   "id": "light_corners_05",
+   "name": "minimal-light-red-wall-curve-iphone-wallpaper",
+   "alt": "A red wall swoops into a soft orange room lit from above"
+  },
+  {
+   "id": "light_corners_07",
+   "name": "minimal-light-orange-magenta-seam-iphone-wallpaper",
+   "alt": "An orange wall bends into a magenta one with light running along the seam"
+  },
+  {
+   "id": "light_corners_13",
+   "name": "minimal-light-peach-wall-blue-shadow-iphone-wallpaper",
+   "alt": "A peach wall curls around a pocket of dark blue shadow"
+  },
+  {
+   "id": "light_corners_17",
+   "name": "minimal-light-orange-wall-blue-pool-iphone-wallpaper",
+   "alt": "An orange wall wraps around a pool of deep blue"
+  },
+  {
+   "id": "light_corners_25",
+   "name": "minimal-light-lemon-wall-green-room-iphone-wallpaper",
+   "alt": "A lemon yellow wall glows inside a lime green room"
+  }
+ ],
+ "title": "Minimal Light and Color Wallpapers for iPhone",
+ "_source": "Texts: Fable, ~/Projects/Fable/wh/web-pages-google-images-2026-12-04.md (4.12.2026), H1 and description verbatim"
+}

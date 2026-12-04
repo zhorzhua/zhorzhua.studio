@@ -1,19 +1,20 @@
 #!/usr/bin/env python3
 """Wallpaper House collection pages for search and Google Images.
 
-python3 scripts/wh_pages.py [--catalog URL|FILE] [--texts DIR] [--fable DIR] [--cache DIR]
+python3 scripts/wh_pages.py [--catalog URL|FILE] [--texts DIR] [--cache DIR]
 
 Reads the live catalog and one text file per page, writes:
   wallpaper-house/index.html                 product page with every chapter and collection
-  wallpaper-house/<slug>/index.html          one page per text file
-  wallpaper-house/<slug>/img/<name>.webp     600 px previews
-  wallpaper-house/<slug>/full/<name>.jpg     full size 1320 x 2868 for the images marked free
-  wallpaper-house/<slug>/og.jpg              1200 x 630 share image
+  wallpapers/<slug>/index.html               one page per text file (collection pages)
+  wallpapers/<slug>/img/<name>.webp          600 px previews
+  wallpapers/<slug>/full/<name>.jpg          native iPhone size for the two images marked free
+  wallpapers/<slug>/og.jpg                   1200 x 630 share image
+  wallpapers/index.html                      redirect to the product page
+  wallpaper-house/img/<collection>.webp      thumbnails for sibling collections without a page
   sitemap.xml (with image entries), robots.txt (created if absent, Sitemap line ensured)
 
-Texts: scripts/wh_seo_texts/<slug>.json (see NOTES in the README). If Fable has a file with the
-same slug in ~/Projects/Fable/wh/seo/, its text fields override ours verbatim. A page whose
-text still comes from a file marked "draft": true is reported as DRAFT at the end.
+Texts: scripts/wh_seo_texts/<slug>.json. h1, title and description are Fable's words verbatim;
+the description is shown one sentence per line without the final period (studio text rules).
 
 macOS only for images: HEIC is decoded with sips. Needs Pillow.
 """
@@ -21,6 +22,7 @@ import argparse
 import hashlib
 import html
 import json
+import re
 import subprocess
 import sys
 import urllib.request
@@ -34,7 +36,6 @@ R2 = 'https://wallpapers.zhorzhua.studio/'
 APP_ID = '6812766610'
 CATALOG = R2 + 'catalog-v3.json'
 PREVIEW_W = 600
-TEXT_KEYS = ('title', 'h1', 'description', 'intro', 'name', 'card')
 STATIC_PAGES = ['/', '/oriel/', '/until/', '/finance-three/', '/wallpaper-house/press/', '/support/', '/privacy/']
 STUDIO = {'@type': 'Organization', '@id': SITE + '/#studio', 'name': 'Zhorzhua Studio', 'url': SITE + '/'}
 
@@ -131,40 +132,26 @@ def og_image(tiles, out):
 
 # ---------------------------------------------------------------- texts
 
-def load_specs(texts_dir, fable_dir):
+def lines(text):
+    """Fable writes sentences with periods; on the site each sentence is its own line, no period."""
+    return [x.strip().rstrip('.') for x in re.split(r'(?<=[.!?])\s+', text.strip()) if x.strip()]
+
+
+def load_specs(texts_dir):
     specs = []
     for f in sorted(texts_dir.glob('*.json')):
         if f.name.startswith('_'):
             continue
         spec = json.loads(f.read_text())
-        spec['_from'] = 'draft' if spec.get('draft') else 'ours'
-        fable = fable_dir / f.name if fable_dir else None
-        if fable and fable.exists():
-            fx = json.loads(fable.read_text())
-            for k in TEXT_KEYS:
-                if k in fx:
-                    spec[k] = fx[k]
-            alts = {i['id']: i['alt'] for i in fx.get('images', []) if 'alt' in i}
-            for i in spec['images']:
-                i['alt'] = alts.get(i['id'], i['alt'])
-            complete = all(k in fx for k in TEXT_KEYS) and all(i['id'] in alts for i in spec['images'])
-            if complete and not fx.get('draft'):
-                spec['_from'] = 'fable'
-            else:
-                spec['_from'] = 'draft' if spec.get('draft') or not complete else 'ours'
+        spec['_lines'] = lines(spec['description'])
         specs.append(spec)
     specs.sort(key=lambda s: (s.get('order', 999), s['slug']))
     return specs
 
 
-def source_ids(catalog, source):
-    ids, names = [], []
-    for ch in catalog['chapters']:
-        for c in ch['collections']:
-            if c['id'] in source.get('collections', []) or ch['id'] == source.get('chapter'):
-                ids += c['wallpapers']
-                names.append(c['title']['en'])
-    return ids, names
+def collections(catalog):
+    """collection id -> (chapter, collection)"""
+    return {c['id']: (ch, c) for ch in catalog['chapters'] for c in ch['collections']}
 
 
 # ---------------------------------------------------------------- html
@@ -202,7 +189,11 @@ h1{margin-top:20px;font-size:clamp(2rem,6.4vw,3.1rem);font-weight:250;letter-spa
 .grid img{display:block;width:100%;height:auto;aspect-ratio:600/1304;background:#111;border-radius:16px}
 .grid .free{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 6px 4px;font-size:.85rem}
 .chip{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid rgba(var(--lamp),.55);color:rgb(var(--lamp))}
-.grid .free a{color:var(--ink);text-underline-offset:.22em}
+.grid .free a.dl{color:#000;background:var(--ink);font-weight:600;text-decoration:none;padding:5px 12px;border-radius:999px}
+.grid a.shot{position:relative}
+.lock{position:absolute;right:10px;bottom:10px;width:28px;height:28px;padding:6px;border-radius:50%;fill:var(--ink);background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.locked img{filter:saturate(.85) brightness(.82)}
+.cta{margin-top:30px}
 .more{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media (max-width:560px){.more{grid-template-columns:1fr}}
 .more a{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;padding:12px;color:var(--ink);text-decoration:none}
@@ -273,18 +264,49 @@ def software_app():
             'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}, 'publisher': {'@id': STUDIO['@id']}}
 
 
+def sibling_cards(spec, catalog, imgs, specs):
+    """Up to three collections from the same chapter; ones without a page link to the product page."""
+    cols = collections(catalog)
+    by_coll = {s['collection']: s for s in specs}
+    chapter, _ = cols[spec['collection']]
+    cards = []
+    for cid in spec.get('siblings', []):
+        ch, c = cols[cid]
+        if ch['id'] != chapter['id']:
+            raise SystemExit(f'{spec["slug"]}: sibling {cid} is not in chapter {chapter["id"]}')
+        if cid in by_coll:
+            s = by_coll[cid]
+            href, sub = f'/wallpapers/{s["slug"]}/', s['h1']
+            thumb = f'/wallpapers/{s["slug"]}/img/{s["images"][0]["name"]}.webp'
+        else:
+            href, sub = f'/wallpaper-house/#{cid}', f'{len(c["wallpapers"])} wallpapers in Wallpaper House'
+            out = ROOT / 'wallpaper-house' / 'img' / (cid + '.webp')
+            imgs.preview(c['wallpapers'][0], out, c['title']['en'], SITE + '/wallpaper-house/')
+            thumb = f'/wallpaper-house/img/{cid}.webp'
+        cards.append(f'  <li class="glass"><a href="{href}"><img src="{thumb}" alt="" width="600" height="1304" loading="lazy" decoding="async"><div><b>{esc(c["title"]["en"])}</b><span>{esc(sub)}</span></div></a></li>')
+    return chapter, cards
+
+
+LOCK = '<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>'
+
+
 def build_page(spec, catalog, imgs, specs, product):
     slug = spec['slug']
-    base = ROOT / 'wallpaper-house' / slug
-    url = f'{SITE}/wallpaper-house/{slug}/'
-    ids, names = source_ids(catalog, spec['source'])
+    base = ROOT / 'wallpapers' / slug
+    url = f'{SITE}/wallpapers/{slug}/'
+    chapter, coll = collections(catalog)[spec['collection']]
+    ids = coll['wallpapers']
+    name = coll['title']['en']
     for i in spec['images']:
         if i['id'] not in ids:
-            raise SystemExit(f'{slug}: {i["id"]} is not in its source')
+            raise SystemExit(f'{slug}: {i["id"]} is not in {spec["collection"]}')
     free = [i for i in spec['images'] if i.get('free')]
     if len(free) != 2:
-        print(f'note: {slug} has {len(free)} free images', file=sys.stderr)
-    store = store_url('site_wh_' + spec['ct'])
+        raise SystemExit(f'{slug}: {len(free)} free images, expected 2')
+    if len('seo_wh_' + spec['ct']) >= 40:
+        raise SystemExit(f'{slug}: ct too long')
+    store = store_url('seo_wh_' + spec['ct'])
+    total = len(ids)
     objects, cells = [], []
     for n, i in enumerate(spec['images']):
         pw, ph = imgs.preview(i['id'], base / 'img' / (i['name'] + '.webp'), i['alt'], url)
@@ -299,58 +321,52 @@ def build_page(spec, catalog, imgs, specs, product):
             fw, fh = imgs.full(i['id'], base / 'full' / (i['name'] + '.jpg'), i['alt'], url)
             furl = f'{url}full/{i["name"]}.jpg'
             obj.update(contentUrl=furl, width=fw, height=fh, encodingFormat='image/jpeg')
-            i['_full'] = (furl, fw, fh)
-            cells.append(f'''  <li class="glass"><a class="shot" href="full/{esc(i["name"])}.jpg" download>{img}</a>
-    <div class="free"><span class="chip">Free</span><a href="full/{esc(i["name"])}.jpg" download title="{fw} x {fh} JPEG">Full size</a></div></li>''')
+            href = f'full/{esc(i["name"])}.jpg'
+            cells.append(f'''  <li class="glass"><a class="shot" href="{href}">{img}</a>
+    <div class="free"><span class="chip">Free</span><a class="dl" href="{href}" download title="{fw} x {fh} JPEG for iPhone">Download</a></div></li>''')
         else:
-            cells.append(f'  <li class="glass"><a class="shot" href="{esc(store)}" target="_blank" rel="noopener">{img}</a></li>')
+            cells.append(f'  <li class="glass locked"><a class="shot" href="{esc(store)}" target="_blank" rel="noopener" title="In the app">{img}{LOCK}</a></li>')
         objects.append(obj)
-    spec['_cover'] = f'/wallpaper-house/{slug}/img/{spec["images"][0]["name"]}.webp'
     og_image([base / 'img' / (i['name'] + '.webp') for i in (free + [i for i in spec['images'] if not i.get('free')])], base / 'og.jpg')
 
+    meta = ' · '.join(spec['_lines'])
     ld = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'CollectionPage', '@id': url, 'url': url, 'name': spec['h1'], 'description': spec['description'],
+        {'@type': 'CollectionPage', '@id': url, 'url': url, 'name': spec['h1'], 'description': meta,
          'inLanguage': 'en', 'isPartOf': {'@type': 'WebSite', 'name': 'Zhorzhua Studio', 'url': SITE + '/'},
          'about': {'@id': SITE + '/wallpaper-house/#app'}, 'image': objects},
         software_app(), STUDIO,
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Zhorzhua Studio', 'item': SITE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Wallpaper House', 'item': SITE + '/wallpaper-house/'},
-            {'@type': 'ListItem', 'position': 3, 'name': spec['name'], 'item': url}]}]}
+            {'@type': 'ListItem', 'position': 3, 'name': spec['h1'], 'item': url}]}]}
 
-    total = len(ids)
-    shown = len(spec['images'])
-    source_line = f'{shown} of the {total} wallpapers in {spec["name"]}'
-    others = [s for s in specs if s['slug'] != slug]
-    more = '\n'.join(
-        f'  <li class="glass"><a href="/wallpaper-house/{s["slug"]}/"><img src="/wallpaper-house/{s["slug"]}/img/{esc(s["images"][0]["name"])}.webp" alt="" width="600" height="1304" loading="lazy" decoding="async"><div><b>{esc(s["h1"])}</b><span>{esc(s["card"])}</span></div></a></li>'
-        for s in others)
-    intro = '\n'.join(f'    <p>{esc(p)}</p>' for p in spec['intro'])
-    page = head(spec['title'], spec['description'], url, url + 'og.jpg', ld) + f'''<header class="narrow">
+    _, cards = sibling_cards(spec, catalog, imgs, specs)
+    chapter_name = chapter['title']['en'].rstrip('.…').rstrip()
+    intro = '\n'.join(f'    <p>{esc(p)}</p>' for p in spec['_lines'])
+    notes = '\n'.join(f'  <p class="note">{esc(x)}</p>' for x in product['storeNote'])
+    page = head(spec['title'], meta, url, url + 'og.jpg', ld) + f'''<header class="narrow">
   <nav class="crumbs" aria-label="Breadcrumb"><img src="/icons/wallpaperhouse.png" alt="" width="28" height="28"><a href="/">Zhorzhua Studio</a><span>/</span><a href="/wallpaper-house/">Wallpaper House</a></nav>
   <h1>{esc(spec["h1"])}</h1>
   <div class="intro">
 {intro}
   </div>
-  <a class="store" href="{esc(store)}" target="_blank" rel="noopener">Get Wallpaper House on the App Store</a>
-{chr(10).join(f'  <p class="note">{esc(x)}</p>' for x in product["storeNote"])}
 </header>
 
 <main>
-  <h2 class="label">{esc(source_line)}</h2>
+  <h2 class="label">{esc(name)}</h2>
   <ul class="grid">
 {chr(10).join(cells)}
   </ul>
-  <div class="narrow lines">
-    <p class="note">The two marked Free are yours in full size for your own Lock Screen</p>
-    <p class="note">The rest of {esc(spec["name"])} lives in Wallpaper House</p>
+  <div class="narrow cta">
+  <a class="store" href="{esc(store)}" target="_blank" rel="noopener">Get all {total} in Wallpaper House</a>
+{notes}
   </div>
-
-  <h2 class="label">More collections</h2>
+''' + (f'''
+  <h2 class="label">More from {esc(chapter_name)}</h2>
   <ul class="more">
-{more}
+{chr(10).join(cards)}
   </ul>
-  <p class="note"><a href="/wallpaper-house/" style="color:inherit">Every collection in Wallpaper House</a></p>
+''' if cards else '') + '''  <p class="note"><a href="/wallpaper-house/" style="color:inherit">Every collection in Wallpaper House</a></p>
 </main>
 
 ''' + footer(product['aiNote'])
@@ -361,34 +377,28 @@ def build_page(spec, catalog, imgs, specs, product):
 
 def build_product(catalog, specs, product):
     url = SITE + '/wallpaper-house/'
-    by_collection = {}
-    for s in specs:
-        for cid in s['source'].get('collections', []):
-            by_collection[cid] = s
-    by_chapter = {s['source']['chapter']: s for s in specs if 'chapter' in s['source']}
+    by_collection = {s['collection']: s for s in specs}
     all_ids = {w for ch in catalog['chapters'] for c in ch['collections'] for w in c['wallpapers']}
     n_coll = sum(len(ch['collections']) for ch in catalog['chapters'])
     chapters = []
     for ch in catalog['chapters']:
         title = esc(ch['title']['en'].rstrip('.…').rstrip())
-        if ch['id'] in by_chapter:
-            title = f'<a href="/wallpaper-house/{by_chapter[ch["id"]]["slug"]}/">{title}</a>'
         items = []
         for c in ch['collections']:
             t = esc(c['title']['en'])
             if c['id'] in by_collection:
-                t = f'<a href="/wallpaper-house/{by_collection[c["id"]]["slug"]}/">{t}</a>'
-            items.append(t)
-        chapters.append(f'    <div class="chapter"><h3>{title}</h3><p>{", ".join(items)}</p></div>')
-    store = store_url('site_wh')
+                t = f'<a href="/wallpapers/{by_collection[c["id"]]["slug"]}/">{t}</a>'
+            items.append(f'<span id="{c["id"]}">{t}</span>')
+        chapters.append(f'    <div class="chapter" id="chapter-{ch["id"]}"><h3>{title}</h3><p>{", ".join(items)}</p></div>')
+    store = store_url('seo_wh_product')
     more = '\n'.join(
-        f'  <li class="glass"><a href="/wallpaper-house/{s["slug"]}/"><img src="/wallpaper-house/{s["slug"]}/img/{esc(s["images"][0]["name"])}.webp" alt="" width="600" height="1304" loading="lazy" decoding="async"><div><b>{esc(s["h1"])}</b><span>{esc(s["card"])}</span></div></a></li>'
+        f'  <li class="glass"><a href="/wallpapers/{s["slug"]}/"><img src="/wallpapers/{s["slug"]}/img/{esc(s["images"][0]["name"])}.webp" alt="" width="600" height="1304" loading="lazy" decoding="async"><div><b>{esc(s["h1"])}</b><span>{esc(s["_lines"][0])}</span></div></a></li>'
         for s in specs)
-    og_image([ROOT / 'wallpaper-house' / s['slug'] / 'img' / (s['images'][0]['name'] + '.webp') for s in specs], ROOT / 'wallpaper-house' / 'og.jpg')
+    og_image([ROOT / 'wallpapers' / s['slug'] / 'img' / (s['images'][0]['name'] + '.webp') for s in specs], ROOT / 'wallpaper-house' / 'og.jpg')
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'WebPage', '@id': url, 'url': url, 'name': product['h1'], 'description': product['description'],
          'inLanguage': 'en', 'about': {'@id': SITE + '/wallpaper-house/#app'},
-         'hasPart': [{'@type': 'CollectionPage', 'url': f'{url}{s["slug"]}/', 'name': s['h1']} for s in specs]},
+         'hasPart': [{'@type': 'CollectionPage', 'url': f'{SITE}/wallpapers/{s["slug"]}/', 'name': s['h1']} for s in specs]},
         software_app(), STUDIO]}
     intro = '\n'.join(f'    <p>{esc(p)}</p>' for p in product['intro'])
     notes = '\n'.join(f'  <p class="note">{esc(p)}</p>' for p in product['storeNote'])
@@ -419,6 +429,12 @@ def build_product(catalog, specs, product):
 
 ''' + footer(product['aiNote'])
     (ROOT / 'wallpaper-house' / 'index.html').write_text(page)
+    hub = ROOT / 'wallpapers' / 'index.html'
+    hub.write_text(f'''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wallpaper House</title>
+<link rel="canonical" href="{url}"><meta http-equiv="refresh" content="0; url=/wallpaper-house/"><meta name="robots" content="noindex">
+</head><body><p><a href="/wallpaper-house/">Wallpaper House</a></p></body></html>
+''')
     return {'url': url, 'images': [(SITE + '/wallpaper-house/og.jpg', product['h1'])]}
 
 
@@ -450,24 +466,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--catalog', default=CATALOG)
     ap.add_argument('--texts', type=Path, default=ROOT / 'scripts' / 'wh_seo_texts')
-    ap.add_argument('--fable', type=Path, default=Path.home() / 'Projects' / 'Fable' / 'wh' / 'seo')
     ap.add_argument('--cache', type=Path, default=Path.home() / '.cache' / 'wh_pages')
     args = ap.parse_args()
     raw = fetch(args.catalog) if args.catalog.startswith('http') else Path(args.catalog).read_bytes()
     catalog = json.loads(raw)
     product = json.loads((args.texts / '_product.json').read_text())
-    specs = load_specs(args.texts, args.fable)
+    specs = load_specs(args.texts)
     imgs = Images(catalog, args.cache)
     entries = [build_page(s, catalog, imgs, specs, product) for s in specs]
     entries.insert(0, build_product(catalog, specs, product))
     write_sitemap(entries)
-    drafts = [s['slug'] for s in specs if s['_from'] == 'draft'] + (['_product'] if product.get('draft') else [])
     for s in specs:
-        print(f'{s["_from"]:6} /wallpaper-house/{s["slug"]}/')
+        print(f'/wallpapers/{s["slug"]}/  ct=seo_wh_{s["ct"]}')
     print('catalog revision', catalog['revision'])
-    if drafts:
-        print('DRAFT texts (do not push):', ', '.join(drafts))
-
 
 if __name__ == '__main__':
     main()

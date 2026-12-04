@@ -1,0 +1,57 @@
+{
+ "slug": "cozy-fox-lantern-wallpapers",
+ "ct": "cozy_fox",
+ "order": 2,
+ "collection": "fantasy_lantern",
+ "h1": "Cozy Fox Wallpapers for iPhone",
+ "description": "A small fox with a lantern, walking home through a winter night. Warm 3D scenes, like stills from an animated film.",
+ "siblings": [
+  "fantasy_strike"
+ ],
+ "images": [
+  {
+   "id": "fantasy_lantern_02",
+   "name": "cozy-fox-lantern-wooden-bridge-iphone-wallpaper",
+   "alt": "A little fox carries a lantern across a wooden bridge at night",
+   "free": true
+  },
+  {
+   "id": "fantasy_lantern_06",
+   "name": "cozy-fox-lighthouse-sky-lanterns-iphone-wallpaper",
+   "alt": "A fox sits by a stone lighthouse on a sea cliff while paper lanterns drift over the water",
+   "free": true
+  },
+  {
+   "id": "fantasy_lantern_05",
+   "name": "cozy-fox-cliff-floating-lanterns-iphone-wallpaper",
+   "alt": "A fox with a lantern stands on a cliff edge as sky lanterns rise over a night forest"
+  },
+  {
+   "id": "fantasy_lantern_03",
+   "name": "cozy-fox-village-lantern-path-iphone-wallpaper",
+   "alt": "A path lit by tiny lanterns winds through a village of round mossy houses seen from above"
+  },
+  {
+   "id": "fantasy_lantern_08",
+   "name": "cozy-fox-round-window-snow-iphone-wallpaper",
+   "alt": "Through a round wooden window a fox with a lantern stands in a snowy garden, a cup of tea on the sill"
+  },
+  {
+   "id": "fantasy_lantern_10",
+   "name": "cozy-fox-pumpkin-patch-window-iphone-wallpaper",
+   "alt": "A fox with a lantern in a moonlit pumpkin patch, seen from inside by candlelight"
+  },
+  {
+   "id": "fantasy_lantern_07",
+   "name": "cozy-fox-lighthouse-balcony-iphone-wallpaper",
+   "alt": "A fox on a lighthouse balcony watches lanterns over a calm sea with a rowing boat below"
+  },
+  {
+   "id": "fantasy_lantern_01",
+   "name": "cozy-fox-paper-lantern-boardwalk-iphone-wallpaper",
+   "alt": "A small fox stands beside a glowing paper lantern on a wooden boardwalk among ferns and mushrooms"
+  }
+ ],
+ "title": "Cozy Fox Wallpapers for iPhone",
+ "_source": "Texts: Fable, ~/Projects/Fable/wh/web-pages-google-images-2026-12-04.md (4.12.2026), H1 and description verbatim"
+}

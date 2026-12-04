@@ -1,0 +1,59 @@
+{
+ "slug": "skeleton-carnival-wallpapers",
+ "ct": "skeleton_carnival",
+ "order": 3,
+ "collection": "skeleton_carnival",
+ "h1": "Colorful Skeleton Wallpapers for iPhone",
+ "description": "Skeletons at the best party of their afterlife: trumpets, feathers, balloons and fireworks, in loud flat colors.",
+ "siblings": [
+  "skeleton_silver",
+  "skeleton_pop",
+  "skeleton_neon"
+ ],
+ "images": [
+  {
+   "id": "skeleton_carnival_12",
+   "name": "skeleton-carnival-blue-trumpeter-iphone-wallpaper",
+   "alt": "A skeleton in a blue sequin suit blows a golden trumpet in a burst of confetti",
+   "free": true
+  },
+  {
+   "id": "skeleton_carnival_06",
+   "name": "skeleton-carnival-dancing-couple-iphone-wallpaper",
+   "alt": "Two skeletons dance close in falling autumn leaves, one in an orange gown",
+   "free": true
+  },
+  {
+   "id": "skeleton_carnival_41",
+   "name": "skeleton-carnival-flamenco-couple-iphone-wallpaper",
+   "alt": "A skeleton couple dances flamenco in a red ruffled dress and a top hat"
+  },
+  {
+   "id": "skeleton_carnival_15",
+   "name": "skeleton-carnival-feather-dancer-iphone-wallpaper",
+   "alt": "A skeleton in a teal and gold feather costume leaps across pink and green walls"
+  },
+  {
+   "id": "skeleton_carnival_17",
+   "name": "skeleton-carnival-pink-balloons-iphone-wallpaper",
+   "alt": "A skeleton in a pink ball gown floats up holding a bunch of glossy balloons"
+  },
+  {
+   "id": "skeleton_carnival_23",
+   "name": "skeleton-carnival-disco-fringe-dress-iphone-wallpaper",
+   "alt": "A skeleton with a golden afro and a silver fringe dress dances in neon spotlights"
+  },
+  {
+   "id": "skeleton_carnival_35",
+   "name": "skeleton-carnival-fireworks-couple-iphone-wallpaper",
+   "alt": "A skeleton couple dances on a rooftop under fireworks at night"
+  },
+  {
+   "id": "skeleton_carnival_38",
+   "name": "skeleton-carnival-paper-flags-iphone-wallpaper",
+   "alt": "A skeleton in a yellow ruffled dress cheers under paper flags in a pink and blue print"
+  }
+ ],
+ "title": "Colorful Skeleton Wallpapers for iPhone",
+ "_source": "Texts: Fable, ~/Projects/Fable/wh/web-pages-google-images-2026-12-04.md (4.12.2026), H1 and description verbatim"
+}

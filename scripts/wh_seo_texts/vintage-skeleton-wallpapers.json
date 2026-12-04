@@ -1,0 +1,59 @@
+{
+ "slug": "vintage-skeleton-wallpapers",
+ "ct": "vintage_skeleton",
+ "order": 4,
+ "collection": "skeleton_silver",
+ "h1": "Vintage Skeleton Portraits for iPhone",
+ "description": "Studio portraits from a photo album nobody admits to owning. Bubblegum, polka dots, a scooter and a bride, all in silver and sepia.",
+ "siblings": [
+  "skeleton_carnival",
+  "skeleton_rubber",
+  "skeleton_velvet"
+ ],
+ "images": [
+  {
+   "id": "skeleton_silver_03",
+   "name": "vintage-skeleton-bubblegum-profile-iphone-wallpaper",
+   "alt": "A skeleton with a tall pompadour and a leather jacket blows a bubblegum bubble in profile",
+   "free": true
+  },
+  {
+   "id": "skeleton_silver_17",
+   "name": "vintage-skeleton-bride-roses-iphone-wallpaper",
+   "alt": "A skeleton bride in a lace veil holds a bouquet of roses",
+   "free": true
+  },
+  {
+   "id": "skeleton_silver_05",
+   "name": "vintage-skeleton-polka-dot-dress-iphone-wallpaper",
+   "alt": "A skeleton in a polka dot dress with a platinum beehive poses for the camera"
+  },
+  {
+   "id": "skeleton_silver_09",
+   "name": "vintage-skeleton-scooter-sunglasses-iphone-wallpaper",
+   "alt": "A skeleton with a black bob and cat eye sunglasses sits on a vintage scooter"
+  },
+  {
+   "id": "skeleton_silver_11",
+   "name": "vintage-skeleton-flamingo-float-iphone-wallpaper",
+   "alt": "A skeleton in a swimsuit and a bathing cap sits on a flamingo pool float"
+  },
+  {
+   "id": "skeleton_silver_13",
+   "name": "vintage-skeleton-ballerina-tutu-iphone-wallpaper",
+   "alt": "A skeleton ballerina in a white tutu stands on pointe in a dim studio"
+  },
+  {
+   "id": "skeleton_silver_08",
+   "name": "vintage-skeleton-rotary-phone-iphone-wallpaper",
+   "alt": "A skeleton with a towering beehive talks on a rotary phone from a bar stool"
+  },
+  {
+   "id": "skeleton_silver_21",
+   "name": "vintage-skeleton-bicycle-feather-hair-iphone-wallpaper",
+   "alt": "A skeleton in a full skirt rides an old bicycle under a tall white plume of hair"
+  }
+ ],
+ "title": "Vintage Skeleton Portraits for iPhone",
+ "_source": "Texts: Fable, ~/Projects/Fable/wh/web-pages-google-images-2026-12-04.md (4.12.2026), H1 and description verbatim"
+}
