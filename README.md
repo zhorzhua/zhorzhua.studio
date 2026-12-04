@@ -26,3 +26,12 @@ Rebuild the linen only when changing its design: `python3 scripts/generate_linen
 Share/meta: `og.jpg` (1200×630, rendered from the hero), `site-mark.svg`, `apple-touch-icon.png` and `favicon.png` (the studio monogram). Canonical and Open Graph URLs use `https://zhorzhua.studio/`.
 
 Safari touch icon: `apple-touch-icon-180-v5.png`, explicitly declared at 180 x 180. Both it and the root fallback `apple-touch-icon.png` are opaque RGB PNGs with the background reaching every edge. When refreshing a previously saved icon, change the linked filename as well as its contents; saved favourites may retain their previous image until Safari refreshes it.
+
+## Wallpaper House collection pages (generator)
+
+`/wallpaper-house/` is the product page and `/wallpaper-house/<seo-slug>/` are collection pages for search and Google Images, all written by `python3 scripts/wh_pages.py` (macOS: HEIC is decoded with `sips`, needs Pillow). It reads the live catalog `https://wallpapers.zhorzhua.studio/catalog-v3.json` and one text file per page in `scripts/wh_seo_texts/<slug>.json` (`_product.json` is the product page). If Fable puts a file with the same name in `~/Projects/Fable/wh/seo/`, its text fields (`title`, `h1`, `description`, `intro`, `name`, `card`, image `alt`) win verbatim.
+
+- Each page: H1 in search words, two intro lines, twelve 600 px WebP previews with real alt text, two marked `"free": true` with a full size 1320 x 2868 JPEG in `full/` on this domain (the R2 originals are HEIC, which Google Images does not index), App Store links with `ct=site_wh_<ct>` (Apple caps `ct` at 40 characters, hence a short key), sibling links, JSON-LD (CollectionPage with ImageObject list, SoftwareApplication, BreadcrumbList), canonical and a 1200 x 630 `og.jpg`. Images carry XMP with the creator and the IPTC digital source type for generative AI.
+- It also rewrites `sitemap.xml` (static pages plus image entries) and makes sure `robots.txt` has the Sitemap line. Hand edits to those files or to generated pages are overwritten: change the text files or the script.
+- Previews and full files are written once and skipped if present: delete a page's `img/` or `full/` to rebuild them. The HEIC downloads are cached in `~/.cache/wh_pages`.
+- The run lists pages whose text is still marked `"draft": true`. Do not push drafts.

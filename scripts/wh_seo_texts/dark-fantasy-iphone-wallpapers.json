@@ -1,0 +1,84 @@
+{
+ "draft": true,
+ "slug": "dark-fantasy-iphone-wallpapers",
+ "ct": "dark_fantasy",
+ "order": 1,
+ "source": {
+  "collections": [
+   "fantasy_strike"
+  ]
+ },
+ "name": "Before the Strike",
+ "card": "Dragons, griffins and giants in indigo and silver",
+ "title": "Dark Fantasy iPhone Wallpapers: Dragons and Giants · Wallpaper House",
+ "h1": "Dark fantasy iPhone wallpapers",
+ "description": "Dark fantasy iPhone wallpapers in indigo and silver: dragons, griffins, sea serpents and stone giants, the quiet second before the first blow, two free in full size",
+ "intro": [
+  "Hand-painted dark fantasy in indigo and silver: a wyrm's eye through a crack in the rock, a titan in the snow, the quiet second before the first blow",
+  "Before the Strike is a collection in Wallpaper House, every frame cut for the iPhone Lock Screen with calm sky up top for the clock"
+ ],
+ "images": [
+  {
+   "id": "fantasy_strike_01",
+   "name": "dragon-eye-through-a-cave-crack",
+   "alt": "Dark fantasy wallpaper: a giant dragon eye seen through a crack in a cave wall, two hooded figures in the foreground, indigo and silver"
+  },
+  {
+   "id": "fantasy_strike_03",
+   "name": "dragon-rider-over-a-colossal-beast",
+   "alt": "A rider on a dark winged mount dives past the scaled back of a colossal beast in violet mist"
+  },
+  {
+   "id": "fantasy_strike_04",
+   "name": "warrior-on-a-wall-facing-a-storm-dragon",
+   "alt": "A lone warrior on a fortress wall raises a sword to a storm dragon breaking out of the clouds"
+  },
+  {
+   "id": "fantasy_strike_05",
+   "name": "griffin-rider-over-a-giant-crab",
+   "alt": "A rider on a white griffin flies over a giant crab claw rising from a stormy sea"
+  },
+  {
+   "id": "fantasy_strike_07",
+   "name": "sea-serpent-dragon-behind-a-knight",
+   "alt": "A sea serpent dragon coils in the fog behind a cloaked knight on a rocky cliff",
+   "free": true
+  },
+  {
+   "id": "fantasy_strike_08",
+   "name": "knight-on-a-stone-path-in-a-storm",
+   "alt": "A knight with a sword walks a stone path toward the faint shape of a dragon in a storm"
+  },
+  {
+   "id": "fantasy_strike_09",
+   "name": "rope-bridge-to-a-floating-castle",
+   "alt": "A traveler crosses a rope bridge toward a ruined castle on a floating rock in blue fog"
+  },
+  {
+   "id": "fantasy_strike_11",
+   "name": "stone-giant-face-in-a-cliff",
+   "alt": "A stone giant face in a mountain cliff, a tiny traveler with a torch on the path below"
+  },
+  {
+   "id": "fantasy_strike_13",
+   "name": "wanderer-with-a-spear-in-a-snowstorm",
+   "alt": "A cloaked wanderer with a spear walks into a snowstorm under a dark peak and a pale moon"
+  },
+  {
+   "id": "fantasy_strike_14",
+   "name": "boots-on-cracked-ice-above-a-giant",
+   "alt": "First person view of boots and a spear on cracked ice, a giant figure standing in the water below"
+  },
+  {
+   "id": "fantasy_strike_15",
+   "name": "footprints-to-a-sleeping-dragon",
+   "alt": "Footprints in the snow lead past a sleeping dragon on a ridge, a tiny traveler on the trail"
+  },
+  {
+   "id": "fantasy_strike_16",
+   "name": "spear-in-the-snow-and-a-dragon-at-night",
+   "alt": "A spear stands in a snowfield beside a trail of footprints, a dragon head resting on the horizon at night",
+   "free": true
+  }
+ ]
+}

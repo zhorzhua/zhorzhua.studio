@@ -1,0 +1,84 @@
+{
+ "draft": true,
+ "slug": "dancing-skeleton-iphone-wallpapers",
+ "ct": "skeleton_carnival",
+ "order": 3,
+ "source": {
+  "collections": [
+   "skeleton_carnival"
+  ]
+ },
+ "name": "Bone Carnival",
+ "card": "Skeletons with trumpets, feathers, disco balls and fireworks",
+ "title": "Dancing Skeleton iPhone Wallpapers: Bone Carnival · Wallpaper House",
+ "h1": "Dancing skeleton iPhone wallpapers",
+ "description": "Colorful dancing skeleton iPhone wallpapers: trumpets, feather headdresses, disco balls, balloons and fireworks from the Bone Carnival, two free in full size",
+ "intro": [
+  "The whole Skeleton Society hits the streets with trumpets, feathers, disco balls and fireworks, and nobody goes home before sunrise",
+  "Bone Carnival is a collection in Wallpaper House, bold color walls and dancing skeletons made for the iPhone Lock Screen"
+ ],
+ "images": [
+  {
+   "id": "skeleton_carnival_01",
+   "name": "skeleton-trumpeter-in-autumn-leaves",
+   "alt": "Skeleton wallpaper: a skeleton plays a trumpet in a huge ruffled collar of autumn leaves, rust and sage walls"
+  },
+  {
+   "id": "skeleton_carnival_05",
+   "name": "skeleton-waltz-in-falling-leaves",
+   "alt": "Two skeletons waltz in a shower of falling autumn leaves, an orange gown and a grey suit"
+  },
+  {
+   "id": "skeleton_carnival_41",
+   "name": "skeleton-couple-dancing-flamenco",
+   "alt": "A skeleton couple dances flamenco, a red ruffled dress and a top hat on orange and mint walls"
+  },
+  {
+   "id": "skeleton_carnival_12",
+   "name": "skeleton-in-a-blue-sequin-suit-with-a-trumpet",
+   "alt": "A skeleton in a blue sequin suit blows a golden trumpet in a burst of confetti on purple and orange"
+  },
+  {
+   "id": "skeleton_carnival_13",
+   "name": "carnival-skeleton-in-a-feather-headdress",
+   "alt": "A carnival skeleton in a teal and gold feather headdress leaps across pink and teal walls"
+  },
+  {
+   "id": "skeleton_carnival_17",
+   "name": "skeleton-floating-with-balloons",
+   "alt": "A skeleton in a pink ball gown floats up holding a bunch of glossy pink and blue balloons",
+   "free": true
+  },
+  {
+   "id": "skeleton_carnival_20",
+   "name": "skeleton-with-a-red-electric-guitar",
+   "alt": "A skeleton in a mint jacket jumps with a red electric guitar on purple and lime walls"
+  },
+  {
+   "id": "skeleton_carnival_24",
+   "name": "disco-skeleton-under-a-mirror-ball",
+   "alt": "A skeleton with a golden afro and a silver fringe dress dances under a disco ball and neon spotlights"
+  },
+  {
+   "id": "skeleton_carnival_26",
+   "name": "skeleton-on-a-neon-carousel-horse",
+   "alt": "A skeleton in a neon green jacket rides a glowing carousel horse through pink and violet light"
+  },
+  {
+   "id": "skeleton_carnival_29",
+   "name": "skeleton-in-a-sequin-gown-with-sparklers",
+   "alt": "A skeleton in a magenta sequin gown dances under string lights while sparklers trace the air"
+  },
+  {
+   "id": "skeleton_carnival_33",
+   "name": "skeleton-couple-dancing-under-fireworks",
+   "alt": "A skeleton couple in a green gown and a red suit dances on a rooftop under fireworks",
+   "free": true
+  },
+  {
+   "id": "skeleton_carnival_38",
+   "name": "skeleton-under-papel-picado-flags",
+   "alt": "A skeleton in a yellow ruffled dress cheers under lanterns and paper flags, a pink and blue halftone print"
+  }
+ ]
+}
