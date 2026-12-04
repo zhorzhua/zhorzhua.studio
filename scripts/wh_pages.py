@@ -278,12 +278,14 @@ def sibling_cards(spec, catalog, imgs, specs):
             s = by_coll[cid]
             href, sub = f'/wallpapers/{s["slug"]}/', s['h1']
             thumb = f'/wallpapers/{s["slug"]}/img/{s["images"][0]["name"]}.webp'
+            alt = s['images'][0]['alt']
         else:
             href, sub = f'/wallpaper-house/#{cid}', f'{len(c["wallpapers"])} wallpapers in Wallpaper House'
             out = ROOT / 'wallpaper-house' / 'img' / (cid + '.webp')
             imgs.preview(c['wallpapers'][0], out, c['title']['en'], SITE + '/wallpaper-house/')
             thumb = f'/wallpaper-house/img/{cid}.webp'
-        cards.append(f'  <li class="glass"><a href="{href}"><img src="{thumb}" alt="" width="600" height="1304" loading="lazy" decoding="async"><div><b>{esc(c["title"]["en"])}</b><span>{esc(sub)}</span></div></a></li>')
+            alt = f'A wallpaper from the {c["title"]["en"]} collection'
+        cards.append(f'  <li class="glass"><a href="{href}"><img src="{thumb}" alt="{esc(alt)}" width="600" height="1304" loading="lazy" decoding="async"><div><b>{esc(c["title"]["en"])}</b><span>{esc(sub)}</span></div></a></li>')
     return chapter, cards
 
 
@@ -392,7 +394,7 @@ def build_product(catalog, specs, product):
         chapters.append(f'    <div class="chapter" id="chapter-{ch["id"]}"><h3>{title}</h3><p>{", ".join(items)}</p></div>')
     store = store_url('seo_wh_product')
     more = '\n'.join(
-        f'  <li class="glass"><a href="/wallpapers/{s["slug"]}/"><img src="/wallpapers/{s["slug"]}/img/{esc(s["images"][0]["name"])}.webp" alt="" width="600" height="1304" loading="lazy" decoding="async"><div><b>{esc(s["h1"])}</b><span>{esc(s["_lines"][0])}</span></div></a></li>'
+        f'  <li class="glass"><a href="/wallpapers/{s["slug"]}/"><img src="/wallpapers/{s["slug"]}/img/{esc(s["images"][0]["name"])}.webp" alt="{esc(s["images"][0]["alt"])}" width="600" height="1304" loading="lazy" decoding="async"><div><b>{esc(s["h1"])}</b><span>{esc(s["_lines"][0])}</span></div></a></li>'
         for s in specs)
     og_image([ROOT / 'wallpapers' / s['slug'] / 'img' / (s['images'][0]['name'] + '.webp') for s in specs], ROOT / 'wallpaper-house' / 'og.jpg')
     ld = {'@context': 'https://schema.org', '@graph': [
