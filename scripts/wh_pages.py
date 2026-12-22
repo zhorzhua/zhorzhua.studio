@@ -36,7 +36,7 @@ R2 = 'https://wallpapers.zhorzhua.studio/'
 APP_ID = '6812766610'
 CATALOG = R2 + 'catalog-v3.json'
 PREVIEW_W = 600
-STATIC_PAGES = ['/', '/oriel/', '/until/', '/finance-three/', '/wallpaper-house/press/', '/support/', '/privacy/']
+STATIC_PAGES = ['/', '/quiet/', '/oriel/', '/until/', '/finance-three/', '/wallpaper-house/press/', '/support/', '/privacy/']
 STUDIO = {'@type': 'Organization', '@id': SITE + '/#studio', 'name': 'Zhorzhua Studio', 'url': SITE + '/'}
 
 XMP = '''<?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>
